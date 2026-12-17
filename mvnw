@@ -121,6 +121,15 @@ MAVEN_USER_HOME="${MAVEN_USER_HOME:-${HOME}/.m2}"
 MAVEN_HOME="${MAVEN_USER_HOME}/wrapper/dists/${distributionUrlNameMain}/$(hash_string "$distributionUrl")"
 
 exec_maven() {
+  if [ -z "${JAVA_HOME-}" ] || [ ! -x "${JAVA_HOME}/bin/java" ]; then
+    if [ -x /usr/lib/jvm/java-21-openjdk-amd64/bin/java ]; then
+      export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+    elif [ -x /usr/lib/jvm/java-21-openjdk-arm64/bin/java ]; then
+      export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-arm64
+    elif command -v java >/dev/null 2>&1; then
+      export JAVA_HOME="$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")"
+    fi
+  fi
   unset MVNW_VERBOSE MVNW_USERNAME MVNW_PASSWORD MVNW_REPOURL || :
   exec "$MAVEN_HOME/bin/$MVN_CMD" "$@" || die "cannot exec $MAVEN_HOME/bin/$MVN_CMD"
 }
