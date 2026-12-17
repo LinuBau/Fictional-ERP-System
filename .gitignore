@@ -1,3 +1,12 @@
 /Programmieren 3 Gruppe 4/dist/
 /Programmieren 3 Gruppe 4/build/
 *.class
+
+# Maven & Java 21 ERP Framework
+/target/
+/jte-classes/
+/.idea/
+*.iml
+/.vscode/
+.DS_Store
+
