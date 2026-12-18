@@ -1,4 +1,66 @@
-# Music Distribution ERP System (Programmieren 3 – Gruppe 4)
+# ERP Workflow Framework & Legacy Music Distribution ERP
+
+This repository contains:
+1. **Phase 1 (Active): Stateless Transactional ERP Workflow Framework** — a modern Java 21 + PostgreSQL 16 web ERP framework with Virtual Threads, plain HTML5/CSS3 (zero client-side JS), 4-layer session/lock hardening, and a complete Music Distribution pilot module.
+2. **Legacy University Archive** — the original Java 17 Swing desktop prototype (*Programmieren 3, Gruppe 4*) preserved under `Programmieren 3 Gruppe 4/`.
+
+---
+
+## Phase 1: Stateless Transactional ERP Workflow Framework
+
+See [`docs/PHASE1_DESIGN.md`](docs/PHASE1_DESIGN.md) for the full architecture, security model, and database schema.
+
+### Highlights
+
+- **Java 21 Virtual Threads + Stateless Workflows**: Every HTTP action runs a stateless `Workflow<I, O>` with all inputs passed explicitly, backed by PostgreSQL 16 transactions (`HikariCP` + `Flyway`).
+- **4-Layer Hardening**: Per-session `ConcurrencyGate` before DB pool leasing, single-transaction opaque `SHA-256` session lookup (`fw.sessions`) with session-bound CSRF tokens, `SET LOCAL lock_timeout` / `statement_timeout`, optimistic `version` locking, ascending `FOR UPDATE` row locks, and `pg_advisory_xact_lock` idempotency keys.
+- **Plain HTML5 + CSS3 UI**: Server-rendered JTE templates with zero client-side JavaScript and runtime i18n (`de`, `en`, `fr`, `sv`).
+- **100% FOSS Stack**: Eclipse Temurin / OpenJDK 21, PostgreSQL 16, Javalin 6 (Jetty 12), JTE, HikariCP, Flyway, Bouncy Castle Argon2id, Jackson, JUnit 5, ArchUnit, Testcontainers.
+
+### Quickstart (Run the Live ERP Server)
+
+#### 1. Start PostgreSQL 16 in Docker (WSL / Linux)
+
+```bash
+docker run -d --name erp-postgres \
+  -e POSTGRES_DB=erp \
+  -e POSTGRES_USER=erp \
+  -e POSTGRES_PASSWORD=erp \
+  -p 5432:5432 \
+  postgres:16-alpine
+```
+
+#### 2. Start the ERP Web Server (with demo data & default employee)
+
+**WSL / Linux:**
+```bash
+ERP_BOOTSTRAP_DEMO=true ./mvnw compile exec:java
+```
+
+**Windows PowerShell:**
+```powershell
+$env:ERP_BOOTSTRAP_DEMO="true"; .\mvnw.cmd compile exec:java
+```
+
+Open **[http://localhost:8080](http://localhost:8080)** in your browser:
+- **Employee login**: `mitarbeiter` / `mitarbeiter123` (full catalog CRUD, CSV import, audit log)
+- **Customer login**: Click **Register** to create a customer account, browse the catalog, add items to cart, checkout, and view invoices.
+
+### Running Tests (Simple Commands by Stage)
+
+Each test run writes an environment report to `target/test-env/latest-env.txt` showing the Java runtime, OS, and PostgreSQL backend (`Testcontainers Docker` or `Embedded Postgres`).
+
+| Stage | WSL / Linux | Windows PowerShell | What it verifies |
+| :--- | :--- | :--- | :--- |
+| **All Stages** | `./mvnw test` | `.\mvnw.cmd test` | Full 40-test suite across all 4 stages |
+| **Stage 1 — ArchUnit** | `./mvnw test -Parch` | `.\mvnw.cmd test -Parch` | Framework/pilot boundary & stateless workflow invariants |
+| **Stage 2 — Unit** | `./mvnw test -Punit` | `.\mvnw.cmd test -Punit` | Core engine types, concurrency gate, Argon2id, i18n |
+| **Stage 3 — DB & Rollback** | `./mvnw test -Pdb` | `.\mvnw.cmd test -Pdb` | Flyway migrations, auth/pilot workflows, idempotency, fault-injection rollback |
+| **Stage 4 — E2E & Load** | `./mvnw test -Pload` | `.\mvnw.cmd test -Pload` | HTTP E2E flows, 500-VT flash-sale (0 oversell), 40-buyer deadlock test, 1,000-VT JFR pinning test |
+
+---
+
+## Legacy Archive: Music Distribution ERP System (Programmieren 3 – Gruppe 4)
 
 A Java Swing desktop ERP prototype developed as a university group project (*Programmieren 3, Gruppe 4*). It models a music distributor selling tracks and albums in physical (CD, Vinyl) and digital (MP3) formats, with dedicated workflows for **Employees** (*Mitarbeiter*) and **Customers** (*Benutzer*).
 
