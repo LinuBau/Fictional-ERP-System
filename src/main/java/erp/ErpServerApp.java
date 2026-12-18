@@ -9,6 +9,7 @@ import erp.fw.db.DataSourceFactory;
 import erp.fw.db.DatabaseConfig;
 import erp.fw.db.DatabaseMigrator;
 import erp.fw.web.ErpWebServer;
+import erp.pilot.music.web.MusicPilotWebModule;
 import org.flywaydb.core.api.output.MigrateResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -17,6 +18,7 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * Application entry point for the ERP Workflow Framework server.
@@ -58,7 +60,12 @@ public final class ErpServerApp {
 
         WorkflowEngine engine = new WorkflowEngine(dataSource, dbConfig, new ConcurrencyGate());
         AuthService authService = new AuthService(engine, new PasswordHasher());
-        ErpWebServer server = new ErpWebServer(authService, secureCookies);
+        ErpWebServer server = new ErpWebServer(
+                authService,
+                engine,
+                secureCookies,
+                List.of(new MusicPilotWebModule(engine))
+        );
 
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             LOG.info("Shutting down ERP Workflow Framework...");

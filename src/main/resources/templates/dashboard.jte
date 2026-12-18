@@ -50,14 +50,14 @@
         @endif
 
         <section class="card">
-            <h2>${I18n.t(session.locale(), "dashboard.next_modules")}</h2>
+            <h2>${I18n.t(session.locale(), "music.catalog.title")}</h2>
             <ul class="module-list">
-                <li>${I18n.t(session.locale(), "nav.catalog")}</li>
+                <li><a href="/music/catalog">${I18n.t(session.locale(), "music.catalog.title")}</a></li>
                 @if(!session.isEmployeeOrAdmin())
-                    <li>${I18n.t(session.locale(), "nav.cart")}</li>
+                    <li><a href="/music/cart">${I18n.t(session.locale(), "music.cart.title")}</a></li>
                 @endif
                 @if(session.isEmployeeOrAdmin())
-                    <li>${I18n.t(session.locale(), "nav.audit")}</li>
+                    <li><a href="/audit">${I18n.t(session.locale(), "audit.title")}</a></li>
                 @endif
             </ul>
         </section>

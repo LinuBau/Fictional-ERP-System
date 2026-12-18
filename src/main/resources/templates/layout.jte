@@ -24,6 +24,13 @@
         @if(session != null)
             <nav class="nav-links" aria-label="Main navigation">
                 <a href="/dashboard">${I18n.t(locale, "nav.dashboard")}</a>
+                <a href="/music/catalog">${I18n.t(locale, "music.catalog.title")}</a>
+                @if(!session.isEmployeeOrAdmin())
+                    <a href="/music/cart">${I18n.t(locale, "music.cart.title")}</a>
+                @endif
+                @if(session.isEmployeeOrAdmin())
+                    <a href="/audit">${I18n.t(locale, "audit.title")}</a>
+                @endif
                 <span class="nav-user">
                     <strong>${session.username()}</strong>
                     <span class="badge badge-${session.role().name().toLowerCase()}">${I18n.t(locale, "role." + session.role().name())}</span>
