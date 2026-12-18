@@ -110,7 +110,7 @@ class MusicPilotWorkflowsTest {
     @Test
     void importsLegacySongsCsvAtomicallyAndRollsBackMalformedCsv() throws Exception {
         AuthSessionOutput emp = seedAndLoginEmployee("emp_csv");
-        Path legacyCsv = Path.of("Programmieren 3 Gruppe 4", "Songs.csv");
+        Path legacyCsv = Path.of("legacy", "Programmieren 3 Gruppe 4", "Songs.csv");
         assertTrue(Files.isRegularFile(legacyCsv), "Legacy Songs.csv must exist in repo");
         String csvContent = Files.readString(legacyCsv, StandardCharsets.UTF_8);
 

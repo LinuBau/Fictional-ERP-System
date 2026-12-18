@@ -133,7 +133,7 @@ public final class ErpServerApp {
         }
 
         if (!hasTracks) {
-            Path songsCsv = Path.of("Programmieren 3 Gruppe 4", "Songs.csv");
+            Path songsCsv = Path.of("legacy", "Programmieren 3 Gruppe 4", "Songs.csv");
             if (Files.isRegularFile(songsCsv)) {
                 WorkflowResult<AuthSessionOutput> loginRes =
                         authService.login("127.0.0.1", "mitarbeiter", "mitarbeiter123", Locale.GERMAN);

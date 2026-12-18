@@ -2,7 +2,7 @@
 
 This repository contains:
 1. **Phase 1 (Active): Stateless Transactional ERP Workflow Framework** — a modern Java 21 + PostgreSQL 16 web ERP framework with Virtual Threads, plain HTML5/CSS3 (zero client-side JS), 4-layer session/lock hardening, and a complete Music Distribution pilot module.
-2. **Legacy University Archive** — the original Java 17 Swing desktop prototype (*Programmieren 3, Gruppe 4*) preserved under `Programmieren 3 Gruppe 4/`.
+2. **Legacy University Archive** — the original Java 17 Swing desktop prototype (*Programmieren 3, Gruppe 4*) preserved under `legacy/`.
 
 ---
 
@@ -64,7 +64,7 @@ Each test run writes an environment report to `target/test-env/latest-env.txt` s
 
 A Java Swing desktop ERP prototype developed as a university group project (*Programmieren 3, Gruppe 4*). It models a music distributor selling tracks and albums in physical (CD, Vinyl) and digital (MP3) formats, with dedicated workflows for **Employees** (*Mitarbeiter*) and **Customers** (*Benutzer*).
 
-![Core Class & Architecture Diagram](Programmieren%203%20Gruppe%204/image.png)
+![Core Class & Architecture Diagram](legacy/Programmieren%203%20Gruppe%204/image.png)
 
 ## Features
 
@@ -93,14 +93,14 @@ A Java Swing desktop ERP prototype developed as a university group project (*Pro
 
 ### Running the Pre-Built JAR
 
-The application reads `Songs.csv`, `Changelogs.csv`, and `logindata.data` from the **current working directory**. Start it from inside `Programmieren 3 Gruppe 4/` so the bundled dataset loads automatically:
+The application reads `Songs.csv`, `Changelogs.csv`, and `logindata.data` from the **current working directory**. Start it from inside `legacy/Programmieren 3 Gruppe 4/` so the bundled dataset loads automatically:
 
 ```bash
-cd "Programmieren 3 Gruppe 4"
+cd "legacy/Programmieren 3 Gruppe 4"
 java -jar ../Programmieren_3_Gruppe_4.jar
 ```
 
-If you launch the JAR from another directory and the catalog table is empty, sign in as an **Employee** and open `Programmieren 3 Gruppe 4/Songs.csv` via **File → Open** (`Datei → Öffnen`).
+If you launch the JAR from another directory and the catalog table is empty, sign in as an **Employee** and open `legacy/Programmieren 3 Gruppe 4/Songs.csv` via **File → Open** (`Datei → Öffnen`).
 
 ### Login Credentials
 
@@ -109,26 +109,26 @@ If you launch the JAR from another directory and the catalog table is empty, sig
 
 ### Building from Source
 
-1. Open the `Programmieren 3 Gruppe 4/` directory in **Apache NetBeans** (or build with **Apache Ant** using `Build.xml`).
+1. Open the `legacy/Programmieren 3 Gruppe 4/` directory in **Apache NetBeans** (or build with **Apache Ant** using `Build.xml`).
 2. Main class: `programmieren.pkg3.gruppe.pkg4.Programmieren3Gruppe4` (launches `App_GUI.Gui.main`).
 
 ## Project Index
 
-### Top-Level Files & Project Directory
+### Legacy Archive Files (`legacy/`)
 
 | Path | Description |
 | :--- | :--- |
-| `Programmieren_3_Gruppe_4.jar` | Pre-built executable JAR |
-| `Doku P3.txt` | Detailed German documentation (package/class descriptions & design notes) |
-| `P3G4.vpp` | Visual Paradigm UML diagram project file |
+| `legacy/Programmieren_3_Gruppe_4.jar` | Pre-built executable JAR |
+| `legacy/Doku P3.txt` | Detailed German documentation (package/class descriptions & design notes) |
+| `legacy/P3G4.vpp` | Visual Paradigm UML diagram project file |
 | `LICENSE` | MIT License |
-| `Programmieren 3 Gruppe 4/` | NetBeans/Ant project root (`Build.xml`, `manifest.mf`, `nbproject/`) |
-| `Programmieren 3 Gruppe 4/Songs.csv` | Active 17-column sample music catalog (107 entries) |
-| `Programmieren 3 Gruppe 4/Changelogs.csv` | Persisted catalog change log entries |
-| `Programmieren 3 Gruppe 4/logindata.data` | Binary-serialized user/employee profiles and carts |
-| `Programmieren 3 Gruppe 4/image.png` | Core class/architecture UML diagram |
+| `legacy/Programmieren 3 Gruppe 4/` | NetBeans/Ant project root (`Build.xml`, `manifest.mf`, `nbproject/`) |
+| `legacy/Programmieren 3 Gruppe 4/Songs.csv` | Active 17-column sample music catalog (107 entries) |
+| `legacy/Programmieren 3 Gruppe 4/Changelogs.csv` | Persisted catalog change log entries |
+| `legacy/Programmieren 3 Gruppe 4/logindata.data` | Binary-serialized user/employee profiles and carts |
+| `legacy/Programmieren 3 Gruppe 4/image.png` | Core class/architecture UML diagram |
 
-### Source Packages (`Programmieren 3 Gruppe 4/src/`)
+### Legacy Source Packages (`legacy/Programmieren 3 Gruppe 4/src/`)
 
 | Package | Purpose |
 | :--- | :--- |
@@ -147,7 +147,7 @@ If you launch the JAR from another directory and the catalog table is empty, sig
 
 ## Documentation & License
 
-- **Technical Documentation**: See [`Doku P3.txt`](Doku%20P3.txt) (written in **German**) and [`P3G4.vpp`](P3G4.vpp) for UML diagrams.
+- **Technical Documentation**: See [`legacy/Doku P3.txt`](legacy/Doku%20P3.txt) (written in **German**) and [`legacy/P3G4.vpp`](legacy/P3G4.vpp) for UML diagrams.
 - **License**: Licensed under the [MIT License](LICENSE).
 
 ## Project Status
